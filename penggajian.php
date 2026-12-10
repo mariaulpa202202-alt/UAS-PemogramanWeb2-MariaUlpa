@@ -1,6 +1,15 @@
 <?php
 session_start();
+if (isset($_POST['hapus'])) {
+    $index = $_POST['hapus'] - 1;
 
+    if (isset($_SESSION['daftar_karyawan'][$index])) {
+        array_splice($_SESSION['daftar_karyawan'], $index, 1);
+    }
+
+    header("Location: penggajian.php");
+    exit;
+}
 if (!isset($_SESSION['daftar_karyawan'])) {
     $_SESSION['daftar_karyawan'] = [];
 }
@@ -245,6 +254,7 @@ table-hover text-center">
     <th>Tunjangan</th>
     <th>Potongan</th>
     <th>Gaji Bersih</th>
+    <th>Aksi</th>
 </tr>
     </thead>
 <?php
@@ -270,6 +280,14 @@ if (empty($_SESSION['daftar_karyawan'])) {
     <td>Rp <?= number_format($data['tunjangan'], 0, ',', '.'); ?></td>
     <td>Rp <?= number_format($data['potongan'], 0, ',', '.'); ?></td>
     <td>Rp <?= number_format($data['bersih'], 0, ',', '.'); ?></td>
+    <td>
+    <form method="POST">
+        <input type="hidden" name="hapus" value="<?= $no - 1; ?>">
+        <button type="submit" class="btn btn-danger btn-sm">
+            Hapus
+        </button>
+    </form>
+</td>
 </tr>
 
 <?php
