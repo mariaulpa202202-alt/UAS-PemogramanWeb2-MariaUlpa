@@ -1,12 +1,21 @@
-/* Tampilan dasar */
+
+/* ==========================================
+   1. TAMPILAN DASAR
+========================================== */
+
 body {
     background: linear-gradient(135deg, #210817, #4b102e, #7b251c);
     color: white;
     font-family: Arial, sans-serif;
     min-height: 100vh;
+    padding: 20px;
 }
 
-/* Kotak utama */
+
+/* ==========================================
+   2. KOTAK UTAMA / DASHBOARD
+========================================== */
+
 .container {
     background: #351126 !important;
     color: white;
@@ -18,38 +27,87 @@ body {
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4) !important;
 }
 
-/* Judul */
-h1, h2, h3 {
+#dashboard.container {
+    max-width: 1200px;
+    width: 100%;
+    min-height: 100vh;
+    margin: auto;
+    padding: 35px !important;
+}
+
+
+/* ==========================================
+   3. JUDUL DAN TEKS
+========================================== */
+
+h1,
+h2,
+h3 {
     color: #ff8b35;
     font-weight: bold;
 }
 
-/* Label form */
+#dashboard h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+#dashboard h2 {
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   4. FORM INPUT
+========================================== */
+
 label {
-    color: #ffffff;
+    color: white;
     font-weight: bold;
     margin-bottom: 8px;
 }
 
-/* Input dan pilihan */
 .form-control,
 .form-select {
-    background-color: #51213e;
-    color: white;
-    border: 1px solid #a45b7e;
+    background-color: #51213e !important;
+    color: white !important;
+    border: 1px solid #8b526f;
     border-radius: 9px;
     padding: 11px;
 }
 
+.form-control::placeholder {
+    color: white !important;
+    opacity: 1;
+}
+
 .form-control:focus,
 .form-select:focus {
-    background-color: #51213e;
-    color: white;
+    background-color: #51213e !important;
+    color: white !important;
     border-color: #ff8b35;
     box-shadow: 0 0 8px rgba(255, 139, 53, 0.4);
 }
 
-/* Tombol */
+.form-select option {
+    background: #351126;
+    color: white;
+}
+
+input.form-control {
+    -webkit-text-fill-color: white !important;
+}
+
+input.form-control:-webkit-autofill {
+    -webkit-text-fill-color: white !important;
+    -webkit-box-shadow: 0 0 0 1000px #51213e inset !important;
+}
+
+
+/* ==========================================
+   5. TOMBOL
+========================================== */
+
 .btn-primary {
     background-color: #f47721;
     border: none;
@@ -62,41 +120,58 @@ label {
     background-color: #ff963f;
 }
 
-/* Tabel */
-.table {
-    color: white;
+
+/* ==========================================
+   6. TABEL KARYAWAN
+========================================== */
+
+#penggajian {
+    width: 100%;
+    table-layout: auto;
+    font-size: 13px;
     border-color: #87516c;
 }
 
-.table thead th {
+#penggajian th {
     background-color: #f47721;
     color: white;
+    padding: 8px 5px;
+    vertical-align: middle;
 }
 
-.table tbody td {
+#penggajian td {
     background-color: #51213e;
     color: white;
+    padding: 8px 5px;
+    vertical-align: middle;
+    white-space: normal;
+    overflow-wrap: break-word;
 }
 
-/* Tampilan HP */
-@media (max-width: 768px) {
-    .container {
-        padding: 18px !important;
-        margin-top: 20px;
-    }
-
-    h1 {
-        font-size: 25px;
-    }
+#penggajian td form {
+    margin: 0;
 }
-/* RADIAL SIDEBAR */
+
+#penggajian td .btn {
+    white-space: nowrap;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* ==========================================
+   7. MENU RADIAL
+========================================== */
+
 .radial-menu {
     position: fixed;
     left: 35px;
-    top: 50%;
+    top: calc(50% - 110px);
     width: 220px;
     height: 220px;
-    transform: translateY(-50%);
     z-index: 1000;
 }
 
@@ -112,8 +187,14 @@ label {
     background: #f47721;
     color: white;
     font-size: 28px;
-    cursor: pointer;
+    cursor: grab;
     z-index: 2;
+    touch-action: none;
+    user-select: none;
+}
+
+.radial-toggle:active {
+    cursor: grabbing;
 }
 
 .radial-item {
@@ -155,7 +236,12 @@ label {
     opacity: 1;
     transform: translate(-50%, -50%) translateY(90px);
 }
-/* VERTICAL TYPOGRAPHY */
+
+
+/* ==========================================
+   8. NAVIGASI VERTIKAL
+========================================== */
+
 .vertical-nav {
     position: fixed;
     right: 25px;
@@ -182,7 +268,12 @@ label {
     color: #f47721;
     letter-spacing: 4px;
 }
-/* SCROLL PROGRESS */
+
+
+/* ==========================================
+   9. SCROLL PROGRESS
+========================================== */
+
 .scroll-progress {
     position: fixed;
     top: 0;
@@ -193,12 +284,17 @@ label {
     z-index: 2000;
     transition: width 0.1s;
 }
-/* DASHBOARD CARDS */
+
+
+/* ==========================================
+   10. DASHBOARD CARDS
+========================================== */
+
 .card.shadow-sm {
+    background: white;
     border: none;
     border-radius: 15px;
     transition: 0.3s ease;
-    background: white;
 }
 
 .card.shadow-sm:hover {
@@ -215,13 +311,19 @@ label {
     font-weight: bold;
     margin-top: 10px;
 }
-/* AKTIVITAS TERBARU */
+
+
+/* ==========================================
+   11. AKTIVITAS TERBARU
+========================================== */
+
 .activity-card {
     background: white;
+    color: #51213e;
     border-radius: 15px;
     padding: 20px;
     margin-bottom: 25px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
 .activity-card h4 {
@@ -230,21 +332,109 @@ label {
 }
 
 .activity-item {
+    color: #51213e;
     padding: 12px;
     border-bottom: 1px solid #eee;
 }
-/* DASHBOARD LAYOUT */
-#dashboard {
-    min-height: 100vh;
-    padding: 35px !important;
+
+.activity-item p {
+    color: #51213e;
 }
 
-#dashboard h1 {
-    font-size: 30px;
+.activity-item small {
+    color: #888;
+}
+
+
+/* ==========================================
+   12. MENU RADIAL AKTIF DAN LABEL
+========================================== */
+
+.radial-item.active {
+    background: #f47721;
+    border-color: white;
+    box-shadow: 0 0 15px rgba(255, 139, 53, 0.8);
+}
+
+.menu-label {
+    position: absolute;
+    background: #f47721;
+    color: white;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 11px;
     font-weight: bold;
-    margin-bottom: 10px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+    z-index: 10;
 }
 
-#dashboard h2 {
-    margin-top: 20px;
+.radial-item:nth-child(2) .menu-label {
+    left: 50%;
+    top: 55px;
+    transform: translateX(-50%);
+}
+
+.radial-item:nth-child(3) .menu-label {
+    right: 55px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.radial-item:nth-child(4) .menu-label {
+    left: 55px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.radial-item:nth-child(5) .menu-label {
+    left: 50%;
+    top: 55px;
+    transform: translateX(-50%);
+}
+
+.radial-item.active .menu-label,
+.radial-item:hover .menu-label {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ==========================================
+   13. TAMPILAN RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 18px !important;
+        margin-top: 20px;
+    }
+
+    #dashboard.container {
+        padding: 18px !important;
+    }
+
+    #dashboard h1 {
+        font-size: 25px;
+    }
+
+    #penggajian {
+        font-size: 12px;
+    }
+
+    .radial-menu {
+        left: 10px;
+        transform: none;
+    }
+
+    .vertical-nav {
+        display: none;
+    }
 }
