@@ -283,9 +283,10 @@ if (empty($_SESSION['daftar_karyawan'])) {
     <td>
     <form method="POST">
         <input type="hidden" name="hapus" value="<?= $no - 1; ?>">
-        <button type="submit" class="btn btn-danger btn-sm">
-            Hapus
-        </button>
+        <button type="submit" class="btn btn-danger btn-sm"
+    onclick="return confirm('Yakin ingin menghapus data karyawan ini?')">
+    Hapus
+</button>
     </form>
 </td>
 </tr>
