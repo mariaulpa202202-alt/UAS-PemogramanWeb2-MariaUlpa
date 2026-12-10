@@ -1,0 +1,250 @@
+/* Tampilan dasar */
+body {
+    background: linear-gradient(135deg, #210817, #4b102e, #7b251c);
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Kotak utama */
+.container {
+    background: #351126 !important;
+    color: white;
+    border: 1px solid #8b526f;
+    border-radius: 18px !important;
+    padding: 30px !important;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Judul */
+h1, h2, h3 {
+    color: #ff8b35;
+    font-weight: bold;
+}
+
+/* Label form */
+label {
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Input dan pilihan */
+.form-control,
+.form-select {
+    background-color: #51213e;
+    color: white;
+    border: 1px solid #a45b7e;
+    border-radius: 9px;
+    padding: 11px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #51213e;
+    color: white;
+    border-color: #ff8b35;
+    box-shadow: 0 0 8px rgba(255, 139, 53, 0.4);
+}
+
+/* Tombol */
+.btn-primary {
+    background-color: #f47721;
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background-color: #ff963f;
+}
+
+/* Tabel */
+.table {
+    color: white;
+    border-color: #87516c;
+}
+
+.table thead th {
+    background-color: #f47721;
+    color: white;
+}
+
+.table tbody td {
+    background-color: #51213e;
+    color: white;
+}
+
+/* Tampilan HP */
+@media (max-width: 768px) {
+    .container {
+        padding: 18px !important;
+        margin-top: 20px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+/* RADIAL SIDEBAR */
+.radial-menu {
+    position: fixed;
+    left: 35px;
+    top: 50%;
+    width: 220px;
+    height: 220px;
+    transform: translateY(-50%);
+    z-index: 1000;
+}
+
+.radial-toggle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 65px;
+    height: 65px;
+    transform: translate(-50%, -50%);
+    border: none;
+    border-radius: 50%;
+    background: #f47721;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.radial-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #51213e;
+    color: white;
+    border: 2px solid #f47721;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 22px;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: 0.4s;
+}
+
+.radial-menu.active .radial-item:nth-child(2) {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(-90px);
+}
+
+.radial-menu.active .radial-item:nth-child(3) {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateX(-90px);
+}
+
+.radial-menu.active .radial-item:nth-child(4) {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateX(90px);
+}
+
+.radial-menu.active .radial-item:nth-child(5) {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(90px);
+}
+/* VERTICAL TYPOGRAPHY */
+.vertical-nav {
+    position: fixed;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 1000;
+}
+
+.vertical-nav a {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-decoration: none;
+    color: #51213e;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.vertical-nav a:hover {
+    color: #f47721;
+    letter-spacing: 4px;
+}
+/* SCROLL PROGRESS */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    width: 0%;
+    background: #f47721;
+    z-index: 2000;
+    transition: width 0.1s;
+}
+/* DASHBOARD CARDS */
+.card.shadow-sm {
+    border: none;
+    border-radius: 15px;
+    transition: 0.3s ease;
+    background: white;
+}
+
+.card.shadow-sm:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card.shadow-sm h5 {
+    font-size: 16px;
+    color: #51213e;
+}
+
+.card.shadow-sm h2 {
+    font-weight: bold;
+    margin-top: 10px;
+}
+/* AKTIVITAS TERBARU */
+.activity-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.activity-card h4 {
+    color: #51213e;
+    margin-bottom: 15px;
+}
+
+.activity-item {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+/* DASHBOARD LAYOUT */
+#dashboard {
+    min-height: 100vh;
+    padding: 35px !important;
+}
+
+#dashboard h1 {
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#dashboard h2 {
+    margin-top: 20px;
+}

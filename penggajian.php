@@ -34,14 +34,6 @@ class Penggajian {
     }
 }
 
-$karyawan = new Penggajian(
-    "Maria",
-    "Admin",
-    3000000,
-    500000,
-    100000
-);
-
 // Proses input dari formulir
 if (isset($_POST['hitung'])) {
 
@@ -83,14 +75,14 @@ if (isset($_POST['hitung'])) {
     default:
         $tunjangan = 0;
         break;
-}
+} $pesanError = "";
     if ($nama == "") {
-        echo "Nama tidak boleh kosong!";
-    } elseif ($gaji <= 0) {
-        echo "Gaji pokok harus lebih dari 0!";
-    } elseif ($potongan > $gaji + $tunjangan) {
-        echo "Potongan tidak boleh melebihi total gaji!";
-    } else {
+    $pesanError = "Nama tidak boleh kosong!";
+} elseif ($gaji <= 0) {
+    $pesanError = "Gaji pokok harus lebih dari 0!";
+} elseif ($potongan > $gaji + $tunjangan) {
+    $pesanError = "Potongan tidak boleh melebihi total gaji!";
+} else {
 
         $karyawan = new Penggajian(
             $nama,
@@ -117,6 +109,8 @@ exit;
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <link rel="stylesheet" href="penggajian.css">
+    </head>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -144,16 +138,77 @@ exit;
     </style>
 </head>
 <body class="bg-light">
+    <div class="scroll-progress" id="scrollProgress"></div>
+<!-- MENU RADIAL -->
+<div class="radial-menu">
+    <button class="radial-toggle" onclick="toggleMenu()">☰</button>
 
-<div class="container mt-5 p-4 bg-white shadow rounded">
+    <a href="#dashboard" class="radial-item">⌂</a>
+    <a href="#karyawan" class="radial-item">☆</a>
+    <a href="#penggajian" class="radial-item">▣</a>
+    <a href="#total" class="radial-item">♙</a>
+</div>
+
+<div id="dashboard" class="container" mt-5 p-4 bg-white shadow rounded">
     <h1>Sistem Penggajian Karyawan</h1>
     <p>Selamat Datang di Aplikasi Penggajian Karyawan</p>
     <p>UAS Pemrograman Web 2</p>
-    <p>Program Studi Sistem Informasi</p>
-    <h2>Data Penggajian</h2>
-    <h2 class="text-primary mb-4">Input Data Karyawan</h2>
+<p>Program Studi Sistem Informasi</p>
 
-    <form method="POST" action="" class="mt-3">
+<!-- DASHBOARD SUMMARY -->
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+            <h5>Jumlah Karyawan</h5>
+            <h2><?= count($_SESSION['daftar_karyawan']); ?></h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+            <h5>Total Gaji Bersih</h5>
+            <h2>Rp <?= number_format(array_sum(array_column($_SESSION['daftar_karyawan'], 'bersih')), 0, ',', '.'); ?></h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+            <h5>Jumlah Jabatan</h5>
+            <h2>3</h2>
+        </div>
+    </div>
+
+</div>
+<!-- GRAFIK PENGGAJIAN -->
+<div class="card shadow-sm p-4 mb-4">
+    <h4>Grafik Ringkasan Penggajian</h4>
+    <canvas id="grafikGaji"></canvas>
+</div>
+
+<!-- AKTIVITAS TERBARU -->
+<div class="activity-card">
+    <h4>Aktivitas Terbaru</h4>
+
+    <?php if (empty($_SESSION['daftar_karyawan'])): ?>
+        <p>Belum ada aktivitas.</p>
+    <?php else: ?>
+        <?php foreach (array_reverse($_SESSION['daftar_karyawan']) as $data): ?>
+            <div>
+                Karyawan <strong><?= htmlspecialchars($data['nama']); ?></strong>
+                telah ditambahkan sebagai <?= htmlspecialchars($data['jabatan']); ?>.
+            </p>
+        <?php endforeach; ?>
+    <?php endif; ?>
+</div>
+<h2>Data Penggajian</h2>
+    <h2 class="text-primary mb-4">Input Data Karyawan</h2>
+<?php if (!empty($pesanError)): ?>
+    <div class="alert alert-danger">
+        <?= htmlspecialchars($pesanError); ?>
+    </div>
+<?php endif; ?>
+    <form id="karyawan" method="POST" action="" class="mt-3">
 
         <p>Nama Karyawan</p>
         <input type="text" name="nama" placeholder="Masukkan nama" required>
@@ -179,8 +234,8 @@ exit;
     </form>
     <h2 class="text-primary mt-4 mb3">Daftar Karyawan</h2>
 
-<table class="table table-bordered table-striped table-hover text-center mt-3">
-    <thead class="table-primary">
+<table id="penggajian" class="table table-bordered table-striped 
+table-hover text-center">
 
 <tr>
     <th>No</th>
@@ -195,7 +250,16 @@ exit;
 <?php
 $no = 1;
 
-foreach ($_SESSION['daftar_karyawan'] as $data) {
+if (empty($_SESSION['daftar_karyawan'])) {
+?>
+    <tr>
+        <td colspan="7" class="text-center">
+            Belum ada data karyawan.
+        </td>
+    </tr>
+<?php
+} else {
+    foreach ($_SESSION['daftar_karyawan'] as $data) {
 ?>
 
 <tr>
@@ -208,8 +272,10 @@ foreach ($_SESSION['daftar_karyawan'] as $data) {
     <td>Rp <?= number_format($data['bersih'], 0, ',', '.'); ?></td>
 </tr>
 
-<?php } ?>
-
+<?php
+    }
+}
+?>
 </table>
 <?php
 $totalGaji = 0;
@@ -219,17 +285,31 @@ foreach ($_SESSION['daftar_karyawan'] as $data) {
 }
 ?>
 
-<h3>
+<h3 id ="total">
     Total Seluruh Gaji Bersih:
     Rp <?= number_format($totalGaji, 0, ',', '.'); ?>
 </h3>
 
-    <p>Nama: <?php echo $karyawan->getNama(); ?></p>
-    <p>Jabatan: <?php echo $karyawan->getJabatan(); ?></p>
-    <p>Gaji Bersih: Rp
-    <?php echo number_format($karyawan->hitungGaji(), 0, ',', '.'); ?>
-    </p>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const namaKaryawan = <?= json_encode(array_column($_SESSION['daftar_karyawan'], 'nama')); ?>;
+const gajiKaryawan = <?= json_encode(array_column($_SESSION['daftar_karyawan'], 'bersih')); ?>;
 
+new Chart(document.getElementById('grafikGaji'), {
+    type: 'bar',
+    data: {
+        labels: namaKaryawan,
+        datasets: [{
+            label: 'Gaji Bersih',
+            data: gajiKaryawan
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+</script>
+<script src="penggajian.js"></script>
 </body>
 </html>
