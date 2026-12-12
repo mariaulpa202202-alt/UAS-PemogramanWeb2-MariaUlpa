@@ -1,4 +1,3 @@
-
 <?php
 // 1. PENGATURAN SESSION DAN WAKTU
 date_default_timezone_set('Asia/Jakarta');
@@ -9,10 +8,17 @@ if (!isset($_SESSION['daftar_karyawan'])) {
     $_SESSION['daftar_karyawan'] = [];
 }
 
+// Mengosongkan aktivitas lama satu kali
+if (!isset($_SESSION['aktivitas_dibersihkan'])) {
+    $_SESSION['aktivitas'] = [];
+    $_SESSION['aktivitas_dibersihkan'] = true;
+}
+
 // Menyiapkan aktivitas
 if (!isset($_SESSION['aktivitas'])) {
     $_SESSION['aktivitas'] = [];
 }
+
 
 // 2. FUNGSI MENCATAT AKTIVITAS
 function catatAktivitas($keterangan) {
